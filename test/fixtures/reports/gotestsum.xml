@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="12" failures="5" errors="0" time="0.023372">
+	<testsuite tests="11" failures="5" skipped="1" time="0.023000" name="example.com/shop/cart" timestamp="2026-12-12T15:47:40-08:00">
+		<properties>
+			<property name="go.version" value="go1.27.5 windows/amd64"></property>
+		</properties>
+		<testcase classname="example.com/shop/cart" name="TestFails" time="0.000000">
+			<failure message="Failed" type="">=== RUN   TestFails&#xA;    cart_test.go:11: expected 2, got 1&#xA;--- FAIL: TestFails (0.00s)&#xA;</failure>
+		</testcase>
+		<testcase classname="example.com/shop/cart" name="TestFailsOnceThenPasses" time="0.000000">
+			<failure message="Failed" type="">=== RUN   TestFailsOnceThenPasses&#xA;    cart_test.go:18: first try fails&#xA;--- FAIL: TestFailsOnceThenPasses (0.00s)&#xA;</failure>
+		</testcase>
+		<testcase classname="example.com/shop/cart" name="TestCart/fails_inside" time="0.000000">
+			<failure message="Failed" type="">=== RUN   TestCart/fails_inside&#xA;    cart_test.go:28: boom&#xA;--- FAIL: TestCart/fails_inside (0.00s)&#xA;</failure>
+		</testcase>
+		<testcase classname="example.com/shop/cart" name="TestCart" time="0.000000">
+			<failure message="Failed" type="">=== RUN   TestCart&#xA;--- FAIL: TestCart (0.00s)&#xA;</failure>
+		</testcase>
+		<testcase classname="example.com/shop/cart" name="TestPanics" time="0.000000">
+			<failure message="Failed" type="">=== RUN   TestPanics&#xA;--- FAIL: TestPanics (0.00s)&#xA;panic: boom [recovered, repanicked]&#xA;&#xA;goroutine 16 [running]:&#xA;testing.tRunner.func1.2({0x7ff70b8113f0, 0x7ff70b6bad50})&#xA;&#x9;C:/work/dl/go/go/src/testing/testing.go:2125 +0x239&#xA;testing.tRunner.func1()&#xA;&#x9;C:/work/dl/go/go/src/testing/testing.go:2128 +0x329&#xA;panic({0x7ff70b8113f0?, 0x7ff70b6bad50?})&#xA;&#x9;C:/work/dl/go/go/src/runtime/panic.go:859 +0x125&#xA;example.com/shop/cart.TestPanics(0x38b637911800?)&#xA;&#x9;C:/work/goproj/cart/cart_test.go:31 +0x25&#xA;testing.tRunner(0x38b637911800, 0x7ff70b832038)&#xA;&#x9;C:/work/dl/go/go/src/testing/testing.go:2195 +0xc3&#xA;created by testing.(*T).Run in goroutine 1&#xA;&#x9;C:/work/dl/go/go/src/testing/testing.go:2260 +0x4b4&#xA;</failure>
+		</testcase>
+		<testcase classname="example.com/shop/cart" name="TestIsSkipped" time="0.000000">
+			<skipped message="=== RUN   TestIsSkipped&#xA;    cart_test.go:13: not today&#xA;--- SKIP: TestIsSkipped (0.00s)&#xA;"></skipped>
+		</testcase>
+		<testcase classname="example.com/shop/cart" name="TestPasses" time="0.000000"></testcase>
+		<testcase classname="example.com/shop/cart" name="TestCart/nested/one" time="0.000000"></testcase>
+		<testcase classname="example.com/shop/cart" name="TestCart/nested/two_words" time="0.000000"></testcase>
+		<testcase classname="example.com/shop/cart" name="TestCart/nested/a/b" time="0.000000"></testcase>
+		<testcase classname="example.com/shop/cart" name="TestCart/nested" time="0.000000"></testcase>
+	</testsuite>
+	<testsuite tests="1" failures="0" time="0.023000" name="example.com/shop/cart/sub" timestamp="2026-12-12T15:47:40-08:00">
+		<properties>
+			<property name="go.version" value="go1.27.5 windows/amd64"></property>
+		</properties>
+		<testcase classname="example.com/shop/cart/sub" name="TestPasses" time="0.000000"></testcase>
+	</testsuite>
+</testsuites>

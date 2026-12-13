@@ -1,0 +1,64 @@
+{
+  "name": "flaky-quarantine",
+  "version": "0.1.0",
+  "description": "Finds flaky tests from CI results and quarantines them. No server: state lives on a git branch.",
+  "license": "MIT",
+  "author": "Nat Bishop",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nathaniel-bishop/flaky-quarantine.git"
+  },
+  "homepage": "https://github.com/nathaniel-bishop/flaky-quarantine#readme",
+  "bugs": {
+    "url": "https://github.com/nathaniel-bishop/flaky-quarantine/issues"
+  },
+  "keywords": [
+    "flaky",
+    "flaky-tests",
+    "quarantine",
+    "test",
+    "ci",
+    "junit",
+    "github-actions",
+    "vitest",
+    "playwright"
+  ],
+  "type": "module",
+  "bin": {
+    "flaky-quarantine": "dist/bin.js"
+  },
+  "exports": {
+    "./vitest": {
+      "types": "./dist/vitest.d.ts",
+      "default": "./dist/vitest.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "vitest": ">=3"
+  },
+  "peerDependenciesMeta": {
+    "vitest": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

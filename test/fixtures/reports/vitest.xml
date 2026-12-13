@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="10" failures="2" errors="0" time="0.0151291">
+    <testsuite name="cart.test.js" timestamp="2026-12-12T23:42:46.057Z" hostname="build-host" tests="9" failures="2" errors="0" skipped="2" time="0.0114742">
+        <testcase classname="cart.test.js" name="cart &gt; passes" time="0.0019984">
+        </testcase>
+        <testcase classname="cart.test.js" name="cart &gt; fails" time="0.0055454">
+            <failure message="expected 1 to be 2 // Object.is equality" type="AssertionError">
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ cart.test.js:5:33
+            </failure>
+        </testcase>
+        <testcase classname="cart.test.js" name="cart &gt; is skipped" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="cart.test.js" name="cart &gt; is todo" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="cart.test.js" name="cart &gt; fails once then passes" time="0.00118">
+        </testcase>
+        <testcase classname="cart.test.js" name="cart &gt; nested &gt; handles 1" time="0.0002231">
+        </testcase>
+        <testcase classname="cart.test.js" name="cart &gt; nested &gt; handles 2" time="0.0001046">
+        </testcase>
+        <testcase classname="cart.test.js" name="cart &gt; throws an error" time="0.0004049">
+            <failure message="boom" type="TypeError">
+TypeError: boom
+ ❯ cart.test.js:12:41
+            </failure>
+        </testcase>
+        <testcase classname="cart.test.js" name="top level" time="0.0001002">
+        </testcase>
+    </testsuite>
+    <testsuite name="sub/cart.test.js" timestamp="2026-12-12T23:42:46.071Z" hostname="build-host" tests="1" failures="0" errors="0" skipped="0" time="0.0036549">
+        <testcase classname="sub/cart.test.js" name="cart &gt; passes" time="0.0021246">
+        </testcase>
+    </testsuite>
+</testsuites>

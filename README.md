@@ -1,0 +1,277 @@
+# flaky-quarantine
+
+Finds the flaky tests in your CI runs and quarantines them, so they stop failing builds while they wait to be fixed.
+It is one command around your test command, with no server, no account and no dependencies; what it knows lives in
+one JSON file on a branch of your repository.
+
+> The GitHub Actions below run from this repository as it is. The npm package is not published yet: until it is, where
+> this page says `npx flaky-quarantine` or `npm install --save-dev flaky-quarantine`, install it from GitHub with
+> `npm install --save-dev github:nathaniel-bishop/flaky-quarantine`.
+
+## Quick start
+
+1. Make your test runner write a report flaky-quarantine can read ([Reports](#reports)).
+2. Add `flaky-quarantine.json` at the repository's root, to start in observe mode:
+
+   ```json
+   { "autoQuarantine": false }
+   ```
+
+3. Run your tests through it in CI. With GitHub Actions, copy the workflow for your runner from
+   [docs/examples](docs/examples). Anywhere else:
+
+   ```sh
+   npx flaky-quarantine run --report "reports/*.xml" --sha <commit> --branch <branch> --job <job name> -- npm test
+   ```
+
+   It needs Node 22 or newer.
+
+4. Later, list what it found: `npx flaky-quarantine status`.
+
+## Start in observe mode, then quarantine
+
+A tool that changes exit codes should earn trust first. With `"autoQuarantine": false`, flaky tests are found and
+listed by `flaky-quarantine status`, a run's log and job summary mark the failed tests that are proven flaky, and nothing is
+ignored except the tests you put in `always`.
+
+When the list looks right, remove the key (the default is `true`). From then on a failure of a quarantined test no
+longer fails the run.
+
+## What it does
+
+**One definition.** A test is flaky when it has passed and failed on the same commit. flaky-quarantine sees that two ways:
+
+- the test runner retried a failed test and it passed, within one run;
+- a job failed, was run again on the same commit, and the test passed.
+
+**Quarantine.** A test proven flaky keeps running, and its failures no longer fail the run. The run still fails if any
+other test fails, or if the command fails with no failed test in its reports (a crash, a build error).
+
+**Release.** A test with no flake for 14 days (`days`) is healthy again, on its own. A quarantined test that starts
+failing every time on the stable branches (three times in a row in one job) is called broken and fails the run again:
+that is a regression, not a flake.
+
+## GitHub Actions
+
+### Recommended: least privilege
+
+The test jobs only read. They write what they saw (their observations) to an artifact, and one small job afterwards
+records them all to the state branch. Only that job can push.
+
+```yaml
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm ci
+      - uses: nathaniel-bishop/flaky-quarantine@v0
+        with:
+          command: npm test
+          report: reports/junit.xml
+
+  flaky-quarantine:
+    needs: test
+    if: ${{ !cancelled() }} # it must run when the tests failed
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: nathaniel-bishop/flaky-quarantine/record@v0
+```
+
+Inputs of the run action: `command`, `report` (one glob per line), `variant`, `config`, `working-directory`, and
+`mode` (`artifact`, the default, or `direct`). In a matrix, give each leg a `variant` that tells it apart, such as
+`node-${{ matrix.node }}`; the operating system is told apart already. Two legs left alike fail at the upload, because
+flaky-quarantine would take them for one job.
+
+The record job does nothing on a pull request from a fork, whose token cannot write.
+
+### Simple: one job
+
+```yaml
+permissions:
+  contents: write # to push the state branch
+
+steps:
+  - uses: actions/checkout@v7
+  - uses: actions/setup-node@v7
+    with: { node-version: 24 }
+  - run: npm ci
+  - uses: nathaniel-bishop/flaky-quarantine@v0
+    with:
+      command: npm test
+      report: reports/junit.xml
+      mode: direct
+```
+
+Every test job can then push to the repository, which is why this is not the recommended setup.
+
+### Tests in a step of their own
+
+Where the test step has to stay as it is, let it fail without stopping the job, and give its outcome to the action:
+
+```yaml
+  - id: tests
+    run: npm test
+    continue-on-error: true
+  - uses: nathaniel-bishop/flaky-quarantine@v0
+    with:
+      test-outcome: ${{ steps.tests.outcome }}
+      report: reports/junit.xml
+```
+
+The job fails exactly as it would with `command`. Without `test-outcome` the action sees only the reports, and tests
+that crashed without reporting a failed test would pass unnoticed.
+
+### Other CI systems
+
+The same commands work anywhere the job can push one branch. GitLab's environment is read as GitHub's is; elsewhere
+`--sha`, `--branch` and `--job` say what the run ran. They are needed: a run that nothing names is not recorded, and
+says so, because a failure in one job and a pass in another would be taken for one flaky test. (That is also why a
+run on your own machine honours the quarantine and records nothing.) For least privilege, run tests with
+`--observations <file>`, then `flaky-quarantine record <file...>` in a job that can push.
+
+## Reports
+
+Each row was checked against a real report from that runner ([how](test/fixtures/reports/README.md)).
+
+| Runner | Report to write | A pass on the runner's retry |
+| --- | --- | --- |
+| Vitest | flaky-quarantine's reporter: `reporters: ['default', ['flaky-quarantine/vitest', { outputFile: 'reports/flaky-quarantine.json' }]]` | Seen. (Vitest's own JUnit reporter writes it as a plain pass.) |
+| Playwright | `reporter: [['junit', { outputFile: 'reports/junit.xml', includeRetries: true, includeProjectInTestName: true }]]`. Without the project in the name, all projects share ids. | Seen. |
+| Jest | [jest-junit](https://github.com/jest-community/jest-junit) with the file in the id: see [the example](docs/examples/jest/jest.config.js). Its defaults leave the file out, so tests of one name in two files share an id. | Not seen: written as a plain pass. |
+| pytest | `pytest --junit-xml=reports/junit.xml` | Not seen: pytest-rerunfailures writes it as a plain pass. |
+| Go | `gotestsum --junitfile reports/junit.xml --rerun-fails=2 --packages ./...` with `"duplicatesAreRetries": true` | Seen, with that key. |
+| Maven | Surefire, with `rerunFailingTestsCount` | Seen. |
+| Gradle | The test-retry plugin with `reports.junitXml.mergeReruns = true`. In `src/test/resources/junit-platform.properties`, set `junit.jupiter.params.displayname.default = {displayName} [{index}] {argumentsWithNames}` before you start recording, or parameterized cases of different methods share ids. | Seen. |
+| Mocha (11 or older) | mocha-junit-reporter with `jenkinsMode=true` and `includePending=true`. The file is never in the id, so tests of one name in two files share an id. | Not seen. |
+| RSpec | rspec_junit_formatter | Not seen (rspec-retry). |
+| .NET | JunitXml.TestLogger (checked with NUnit) | Not seen (NUnit `[Retry]`). |
+| Anything else | JUnit XML. Retries are read from Surefire's `flakyFailure` / `flakyError` elements. | Seen where the runner writes those. |
+
+Retries are optional, and "not seen" is not "not found": a flaky test is still found the first time someone reruns a
+failed job on the same commit and it passes.
+
+Two tests that share an id are treated as one, and the worse result stands.
+
+## Commands
+
+```
+flaky-quarantine run [options] [-- <test command>]   run the tests; fail only on a failure that is not quarantined
+flaky-quarantine record <file...>                    apply observation files to the state and save it
+flaky-quarantine status [--json]                     list the tests that have failed or flaked lately
+```
+
+| `run` option | |
+| --- | --- |
+| `--report <glob>` | Report files to read (repeatable). Default: the config's `reports`. |
+| `--observations <file>` | Do not write the state: write this run's observations to `<file>` for a later `record`. The job then needs only read access. |
+| `--exit-code <n>` | Without a test command: the exit code of the test command, which ran in a step of its own. |
+| `--variant <name>` | What tells this job from others of the same name, such as a matrix's Node version. |
+| `--sha`, `--branch`, `--job` | The run's commit, branch and job, where the CI's environment does not say. |
+| `--state <file>` | Keep the state in a local file instead of the git branch. |
+| `--dry-run` | Decide the exit code, record nothing. |
+| `--config <file>` | Default: `flaky-quarantine.json`, where there is one. |
+
+Without a test command, `run` reads reports that are already there, for a pipeline that runs its tests in a step of
+its own. That step must then be allowed to fail, and its exit code given to `run`:
+
+```sh
+npm test; code=$?
+npx flaky-quarantine run --exit-code $code
+```
+
+`run` then decides as if it had run the command: a crash with no failed test in the reports stays a failure. Without
+`--exit-code` it sees only the reports, and such a crash passes unnoticed.
+
+`record` takes the commit and branch from its own environment and accepts globs. It never fails a workflow over
+bookkeeping: if it cannot save, it warns and exits 0. Only a usage error (no file given, a bad config) exits 2.
+
+## Config
+
+`flaky-quarantine.json` at the repository's root, found from any folder inside it. Every key is optional; these are
+the defaults.
+
+```json
+{
+  "reports": ["**/junit*.xml"],
+  "stateBranch": "flaky-tests",
+  "remote": "origin",
+  "stableBranches": ["main", "master", "gh-readonly-queue/*"],
+  "days": 14,
+  "autoQuarantine": true,
+  "maxFailures": 20,
+  "always": [],
+  "never": [],
+  "duplicatesAreRetries": false,
+  "issues": false
+}
+```
+
+- `stableBranches`: where the code is meant to pass. One flake there proves a test flaky. Elsewhere it takes flakes
+  on two branches, so that a pull request that makes a test flaky does not get it quarantined for everyone. A flake
+  counts once per commit and job; when its commit is later seen on a stable branch (a fast-forward merge), it counts
+  as that branch's.
+- `days`: how long after its last flake a test stays quarantined.
+- `autoQuarantine`: `false` for observe mode: find and list flaky tests, ignore nothing but `always`.
+- `maxFailures`: a run with more failed or flaky tests than this is not recorded. That many at once is the machine or
+  the commit, not the tests.
+- `always`, `never`: test ids to quarantine or never quarantine, whatever is known of them. `*` matches anything.
+- `duplicatesAreRetries`: read two test cases of one id in one suite as two tries of one test (a pass after a
+  failure is a flake) instead of two tests. Only for runners that write each try as a test case of its own and cannot
+  have two tests of one name in a suite, which is gotestsum's `--rerun-fails`. Elsewhere it can take a failing test
+  and a passing one of the same name for one flaky test.
+- `issues`: one GitHub issue per test quarantined on its own evidence (none for `always`, none in observe mode),
+  opened when the state is recorded and closed when the test has been quiet for `days`. Closing the issue yourself
+  releases the test at the next recording, so one more run may still ignore it. Needs `issues: write` and a token
+  (the record action passes the job's); without them it warns and carries on.
+
+A test's id is its file or class, then its name: `src/cart.test.ts > cart > adds an item`. `flaky-quarantine status` prints
+them.
+
+## How it works
+
+- **Only what goes wrong is kept.** A test that passes leaves no trace, so the state holds a few tests, most runs
+  write nothing, and there is nothing to prune or host.
+- **The state is a git branch.** One file, `state.json`, on `flaky-tests`. Each change is a commit made with git's
+  plumbing, so the working tree is never touched and the branch's log is the audit trail. Two jobs that write at once
+  do not lose anything: a push that is not on top of the latest state is refused, and the job loads and tries again.
+- **It fails safe.** If the state cannot be read, nothing is quarantined but the config's `always`. If it cannot be
+  written, the run's result stands and a warning says so.
+
+The rules follow what the hosted services agree on: same-commit pass and fail as the definition, quarantine as
+"runs, but ignored" rather than skipped, flaky kept apart from broken, and release after a quiet period.
+
+## What this is not
+
+- Not a service: no server, no account, no dashboard.
+- No failure rates or analytics. Passes are not recorded, so there is no rate to show.
+- No AI root-cause analysis. It says which tests are flaky, not why.
+- Not a test runner and not a retry tool. Your runner runs and retries the tests; flaky-quarantine reads what it reports.
+
+## Known limits
+
+- **A pass after a failure is seen; a failure after a pass is not.** A rerun of a job that passed is not evidence.
+- **Other failures can hide behind a quarantined one.** When the only failed tests are quarantined, the exit code
+  becomes 0, including for anything else the command failed on without a failed test (a coverage threshold, say).
+- **Pull requests from forks cannot write the state.** Their runs honour the quarantine and record nothing.
+- **A command given as several arguments is quoted for Windows' shell as well as it can be.** Elsewhere it is run with
+  exactly those arguments. Where an argument holds quotes or `%`, give the command as one string.
+- **Matrix jobs need telling apart.** A test that fails on Node 22 and passes on Node 24 is not flaky: pass
+  `--variant` so the two are not taken for one job.
+
+## Compatibility
+
+`state.json` carries `"version": 1`. Within a major version of flaky-quarantine, changes to it are additive only, and a
+newer flaky-quarantine reads the state an older one wrote. A change that is not additive comes with a new major version.
+
+## Develop
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Node 22 or later. MIT licence.

@@ -1,0 +1,36 @@
+# .github/workflows/tests.yml: Jest, least-privilege setup.
+# The test job only reads; one small job afterwards writes the state.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci # with jest-junit in devDependencies
+      - uses: nathaniel-bishop/flaky-quarantine@v0
+        with:
+          command: npx jest --ci
+          report: reports/junit.xml
+
+  flaky-quarantine:
+    needs: test
+    if: ${{ !cancelled() }} # also, and above all, when the tests failed
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the flaky-tests branch
+      # issues: write # with "issues": true in flaky-quarantine.json
+    steps:
+      - uses: actions/checkout@v7
+      - uses: nathaniel-bishop/flaky-quarantine/record@v0

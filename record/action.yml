@@ -1,0 +1,72 @@
+name: flaky-quarantine record
+description: Apply the observations the flaky-quarantine run action uploaded in this workflow run to the state branch.
+author: nathaniel-bishop
+branding:
+  icon: check-circle
+  color: gray-dark
+
+# The job that uses this needs `contents: write` (and `issues: write` with config "issues"), the repository checked
+# out with its credentials, `needs:` the test jobs, and `if: ${{ !cancelled() }}` so it runs when they fail.
+
+inputs:
+  config:
+    description: "The config file. Empty: flaky-quarantine.json, where there is one."
+    required: false
+    default: ''
+  working-directory:
+    description: The checkout to record from, relative to the workspace.
+    required: false
+    default: .
+  github-token:
+    description: The token used to open and close issues, with config "issues". Pushing uses the checkout's credentials.
+    required: false
+    default: ${{ github.token }}
+
+runs:
+  using: composite
+  steps:
+    # A pull request from a fork gets a read-only token: there is nothing this job could write, so it does nothing.
+    - id: check
+      shell: bash
+      env:
+        HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        REPO: ${{ github.repository }}
+      run: |
+        if [ -n "$HEAD_REPO" ] && [ "$HEAD_REPO" != "$REPO" ]; then
+          echo "::notice::flaky-quarantine: a pull request from a fork cannot write the state; nothing recorded."
+          echo "skip=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+        fi
+
+    - if: ${{ steps.check.outputs.skip == 'false' }}
+      uses: actions/download-artifact@v8
+      with:
+        # This attempt's only: a re-run's record job does not apply the first attempt's observations twice.
+        pattern: flaky-quarantine-${{ github.run_attempt }}-*
+        path: ${{ runner.temp }}/flaky-quarantine-record
+
+    - if: ${{ steps.check.outputs.skip == 'false' }}
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        INPUT_CONFIG: ${{ inputs.config }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        DIR: ${{ runner.temp }}/flaky-quarantine-record
+      run: |
+        # Forward slashes, so that a Windows path is not read as glob escapes. Artifact names hold no glob characters.
+        files=()
+        if [ -d "$DIR" ]; then
+          while IFS= read -r file; do files+=("$file"); done < <(find "${DIR//\\//}" -type f -name '*.json')
+        fi
+        if [ "${#files[@]}" -eq 0 ]; then
+          echo "flaky-quarantine: no observations in this run; nothing to record."
+          exit 0
+        fi
+
+        # The CLI as it is built into this repository: nothing is downloaded.
+        cli=(node "$GITHUB_ACTION_PATH/../dist/bin.js")
+
+        args=(record)
+        [ -n "$INPUT_CONFIG" ] && args+=(--config "$INPUT_CONFIG")
+        "${cli[@]}" "${args[@]}" "${files[@]}"

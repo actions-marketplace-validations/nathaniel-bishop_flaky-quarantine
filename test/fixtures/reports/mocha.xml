@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="0.008" tests="10" failures="2" skipped="2">
+  <testsuite name="" timestamp="2026-12-12T23:42:26" tests="1" time="0.000" failures="0">
+    <testcase name="top level" time="0.000" classname="">
+    </testcase>
+  </testsuite>
+  <testsuite name="Root Suite.cart" timestamp="2026-12-12T23:42:26" tests="6" file="C:\work\js\mocha\cart.spec.js" time="0.000" failures="2" skipped="2">
+    <testcase name="passes" time="0.000" classname="cart">
+    </testcase>
+    <testcase name="fails" time="0.000" classname="cart">
+      <failure message="Expected values to be strictly equal:
+
+1 !== 2
+" type="AssertionError"><![CDATA[AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 2
+
+
+      + expected - actual
+
+      -1
+      +2
+      ]]></failure>
+    </testcase>
+    <testcase name="is skipped" time="0.000" classname="cart">
+      <skipped/>
+    </testcase>
+    <testcase name="is pending" time="0.000" classname="cart">
+      <skipped/>
+    </testcase>
+    <testcase name="fails once then passes" time="0.000" classname="cart">
+    </testcase>
+    <testcase name="throws an error" time="0.000" classname="cart">
+      <failure message="boom" type="TypeError"><![CDATA[TypeError: boom
+]]></failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="Root Suite.cart.nested" timestamp="2026-12-12T23:42:26" tests="2" file="C:\work\js\mocha\cart.spec.js" time="0.000" failures="0">
+    <testcase name="handles 1" time="0.000" classname="cart.nested">
+    </testcase>
+    <testcase name="handles 2" time="0.000" classname="cart.nested">
+    </testcase>
+  </testsuite>
+  <testsuite name="Root Suite.cart" timestamp="2026-12-12T23:42:26" tests="1" file="C:\work\js\mocha\sub\cart.spec.js" time="0.000" failures="0">
+    <testcase name="passes" time="0.000" classname="cart">
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,34 @@
+<testsuites>
+  <testsuite name="Cart.Tests.dll" tests="10" skipped="1" failures="2" errors="0" time="0.03576789999999999" timestamp="2026-12-12T23:44:24" hostname="build-host" id="0" package="Cart.Tests.dll">
+    <properties />
+    <testcase classname="Cart.Tests.CartTests" name="Fails" time="0.0311110">
+      <failure type="failure" message="  Expected: 2&#xD;&#xA;  But was:  1&#xD;&#xA;">at Cart.Tests.CartTests.Fails() in C:\work\net\Cart.Tests\CartTests.cs:line 8
+
+1)    at Cart.Tests.CartTests.Fails() in C:\work\net\Cart.Tests\CartTests.cs:line 8</failure>
+    </testcase>
+    <testcase classname="Cart.Tests.CartTests" name="FailsOnceThenPasses" time="0.0021720" />
+    <testcase classname="Cart.Tests.CartTests" name="Handles(1)" time="0.0009890" />
+    <testcase classname="Cart.Tests.CartTests" name="Handles(2)" time="0.0001250" />
+    <testcase classname="Cart.Tests.CartTests" name="Handles(&quot;a.b&quot;)" time="0.0000040" />
+    <testcase classname="Cart.Tests.CartTests" name="IsSkipped" time="0.0001399">
+      <skipped />
+      <system-out>not today
+</system-out>
+    </testcase>
+    <testcase classname="Cart.Tests.CartTests" name="Passes" time="0.0002550" />
+    <testcase classname="Cart.Tests.CartTests" name="ThrowsAnError" time="0.0008670">
+      <failure type="failure" message="System.InvalidOperationException : boom">at Cart.Tests.CartTests.ThrowsAnError() in C:\work\net\Cart.Tests\CartTests.cs:line 12
+</failure>
+    </testcase>
+    <testcase classname="Cart.Tests.CartTests+Nested" name="Removes" time="0.0000960" />
+    <testcase classname="Cart.Tests.Sub.CartTests" name="Passes" time="0.0000090" />
+    <system-out>
+Test Framework Informational Messages:
+NUnit Adapter 4.5.0.0: Test execution started
+Running all tests in C:\work\net\Cart.Tests\bin\Debug\net8.0\Cart.Tests.dll
+   NUnit3TestExecutor discovered 10 of 10 NUnit test cases using Current Discovery mode, Non-Explicit run
+IsSkipped: not today
+NUnit Adapter 4.5.0.0: Test execution complete
+</system-out>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="shop.CartTest" tests="14" skipped="1" failures="7" errors="0" timestamp="2026-12-12T23:46:33.358Z" hostname="build-host" time="1.79">
+  <properties/>
+  <testcase name="failsOnceThenPasses()" classname="shop.CartTest" time="0.026">
+    <failure message="org.opentest4j.AssertionFailedError: first try fails" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: first try fails
+</failure>
+  </testcase>
+  <testcase name="passes()" classname="shop.CartTest" time="0.002"/>
+  <testcase name="fails()" classname="shop.CartTest" time="0.003">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;2&gt; but was: &lt;1&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;2&gt; but was: &lt;1&gt;
+</failure>
+  </testcase>
+  <testcase name="has a display name" classname="shop.CartTest" time="0.0"/>
+  <testcase name="[1] 1" classname="shop.CartTest" time="0.009"/>
+  <testcase name="[2] 2" classname="shop.CartTest" time="0.0"/>
+  <testcase name="throwsAnError()" classname="shop.CartTest" time="0.002">
+    <failure message="java.lang.IllegalStateException: boom" type="java.lang.IllegalStateException">java.lang.IllegalStateException: boom
+</failure>
+  </testcase>
+  <testcase name="isSkipped()" classname="shop.CartTest" time="0.001">
+    <skipped/>
+  </testcase>
+  <testcase name="[1] 1" classname="shop.CartTest" time="0.001"/>
+  <testcase name="failsOnceThenPasses()" classname="shop.CartTest" time="0.013"/>
+  <testcase name="fails()" classname="shop.CartTest" time="0.012">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;2&gt; but was: &lt;1&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;2&gt; but was: &lt;1&gt;
+</failure>
+  </testcase>
+  <testcase name="throwsAnError()" classname="shop.CartTest" time="0.002">
+    <failure message="java.lang.IllegalStateException: boom" type="java.lang.IllegalStateException">java.lang.IllegalStateException: boom
+</failure>
+  </testcase>
+  <testcase name="fails()" classname="shop.CartTest" time="0.023">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;2&gt; but was: &lt;1&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;2&gt; but was: &lt;1&gt;
+</failure>
+  </testcase>
+  <testcase name="throwsAnError()" classname="shop.CartTest" time="0.002">
+    <failure message="java.lang.IllegalStateException: boom" type="java.lang.IllegalStateException">java.lang.IllegalStateException: boom
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

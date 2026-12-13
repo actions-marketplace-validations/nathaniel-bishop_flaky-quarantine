@@ -1,0 +1,41 @@
+# .github/workflows/tests.yml: Vitest, least-privilege setup.
+# The test jobs only read; one small job afterwards writes the state.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - uses: nathaniel-bishop/flaky-quarantine@v0
+        with:
+          command: npx vitest run
+          report: reports/flaky-quarantine.json
+          variant: node-${{ matrix.node }} # the legs differ in more than the OS
+
+  flaky-quarantine:
+    needs: test
+    if: ${{ !cancelled() }} # also, and above all, when the tests failed
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the flaky-tests branch
+      # issues: write # with "issues": true in flaky-quarantine.json
+    steps:
+      - uses: actions/checkout@v7
+      - uses: nathaniel-bishop/flaky-quarantine/record@v0

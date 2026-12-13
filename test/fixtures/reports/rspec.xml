@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="rspec" tests="11" skipped="3" failures="2" errors="0" time="0.024370" timestamp="2026-12-12T15:49:39-08:00" hostname="build-host">
+<properties>
+<property name="seed" value="40902"/>
+</properties>
+<testcase classname="spec.cart_spec" name="cart passes" file="./spec/cart_spec.rb" time="0.001176"></testcase>
+<testcase classname="spec.cart_spec" name="cart fails" file="./spec/cart_spec.rb" time="0.014367"><failure message="
+expected: 2
+     got: 1
+
+(compared using ==)
+" type="RSpec::Expectations::ExpectationNotMetError">Failure/Error: it(&apos;fails&apos;) { expect(1).to eq(2) }
+
+  expected: 2
+       got: 1
+
+  (compared using ==)
+./spec/cart_spec.rb:5:in &apos;block (2 levels) in &lt;top (required)&gt;&apos;
+C:/work/gems/gems/rspec-retry-0.6.2/lib/rspec/retry.rb:124:in &apos;block in RSpec::Retry#run&apos;
+C:/work/gems/gems/rspec-retry-0.6.2/lib/rspec/retry.rb:110:in &apos;Kernel#loop&apos;
+C:/work/gems/gems/rspec-retry-0.6.2/lib/rspec/retry.rb:110:in &apos;RSpec::Retry#run&apos;
+C:/work/gems/gems/rspec-retry-0.6.2/lib/rspec_ext/rspec_ext.rb:12:in &apos;RSpec::Core::Example::Procsy#run_with_retry&apos;
+C:/work/gems/gems/rspec-retry-0.6.2/lib/rspec/retry.rb:37:in &apos;block (2 levels) in RSpec::Retry.setup&apos;</failure></testcase>
+<testcase classname="spec.cart_spec" name="cart is skipped" file="./spec/cart_spec.rb" time="0.000222"><skipped/></testcase>
+<testcase classname="spec.cart_spec" name="cart is pending with xit" file="./spec/cart_spec.rb" time="0.000007"><skipped/></testcase>
+<testcase classname="spec.cart_spec" name="cart is pending and fails" file="./spec/cart_spec.rb" time="0.000321"><skipped/></testcase>
+<testcase classname="spec.cart_spec" name="cart fails once then passes" file="./spec/cart_spec.rb" time="0.002610"></testcase>
+<testcase classname="spec.cart_spec" name="cart throws an error" file="./spec/cart_spec.rb" time="0.000129"><failure message="boom" type="TypeError">Failure/Error: it(&apos;throws an error&apos;) { raise TypeError, &apos;boom&apos; }
+
+TypeError:
+  boom
+./spec/cart_spec.rb:13:in &apos;block (2 levels) in &lt;top (required)&gt;&apos;
+C:/work/gems/gems/rspec-retry-0.6.2/lib/rspec/retry.rb:124:in &apos;block in RSpec::Retry#run&apos;
+C:/work/gems/gems/rspec-retry-0.6.2/lib/rspec/retry.rb:110:in &apos;Kernel#loop&apos;
+C:/work/gems/gems/rspec-retry-0.6.2/lib/rspec/retry.rb:110:in &apos;RSpec::Retry#run&apos;
+C:/work/gems/gems/rspec-retry-0.6.2/lib/rspec_ext/rspec_ext.rb:12:in &apos;RSpec::Core::Example::Procsy#run_with_retry&apos;
+C:/work/gems/gems/rspec-retry-0.6.2/lib/rspec/retry.rb:37:in &apos;block (2 levels) in RSpec::Retry.setup&apos;</failure></testcase>
+<testcase classname="spec.cart_spec" name="cart nested handles 1" file="./spec/cart_spec.rb" time="0.000105"></testcase>
+<testcase classname="spec.cart_spec" name="cart nested handles 2" file="./spec/cart_spec.rb" time="0.000037"></testcase>
+<testcase classname="spec.cart_spec" name="String is expected to be empty" file="./spec/cart_spec.rb" time="0.002516"></testcase>
+<testcase classname="spec.sub.cart_spec" name="cart passes" file="./spec/sub/cart_spec.rb" time="0.000095"></testcase>
+</testsuite>

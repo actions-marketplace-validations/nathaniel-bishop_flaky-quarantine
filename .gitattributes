@@ -1,0 +1,4 @@
+# One line ending everywhere: the actions run shell from these files, on every platform.
+* text=auto eol=lf
+# Built from src/ and committed, because the actions run it.
+dist/** linguist-generated

@@ -1,0 +1,122 @@
+name: flaky-quarantine run
+description: Run a test command through flaky-quarantine, which fails the job only on failures that are not quarantined.
+author: nathaniel-bishop
+branding:
+  icon: check-circle
+  color: gray-dark
+
+inputs:
+  command:
+    description: >
+      The test command, run by the shell. Empty: read reports that are already there.
+    required: false
+    default: ''
+  test-outcome:
+    description: >
+      For tests that ran in an earlier step with "continue-on-error: true" (leave "command" empty): that step's
+      outcome, ${{ steps.<id>.outcome }}. The job then fails as it would have with "command", also when the tests
+      crashed without reporting a failed test.
+    required: false
+    default: ''
+  report:
+    description: >
+      Report files to read, one glob per line. Empty: the config's "reports".
+    required: false
+    default: ''
+  variant:
+    description: >
+      What tells this job from others of the same name, such as a matrix's Node version. The operating system and
+      architecture are told apart already. Required for matrix legs that differ in anything else.
+    required: false
+    default: ''
+  mode:
+    description: >
+      "artifact" (recommended): write this run's observations and upload them as an artifact for the record action;
+      the job needs only "contents: read". "direct": record to the state branch from this job; the job needs
+      "contents: write".
+    required: false
+    default: artifact
+  config:
+    description: "The config file. Empty: flaky-quarantine.json, where there is one."
+    required: false
+    default: ''
+  working-directory:
+    description: Where to run, relative to the workspace.
+    required: false
+    default: .
+
+outputs:
+  exit-code:
+    description: The exit code flaky-quarantine decided.
+    value: ${{ steps.run.outputs.exit-code }}
+
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        INPUT_COMMAND: ${{ inputs.command }}
+        INPUT_TEST_OUTCOME: ${{ inputs.test-outcome }}
+        INPUT_REPORT: ${{ inputs.report }}
+        INPUT_VARIANT: ${{ inputs.variant }}
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_CONFIG: ${{ inputs.config }}
+      run: |
+        # The CLI as it is built into this repository: nothing is downloaded.
+        cli=(node "$GITHUB_ACTION_PATH/dist/bin.js")
+
+        args=(run)
+        while IFS= read -r glob; do
+          [ -n "$glob" ] && args+=(--report "$glob")
+        done <<< "$INPUT_REPORT"
+        [ -n "$INPUT_VARIANT" ] && args+=(--variant "$INPUT_VARIANT")
+        [ -n "$INPUT_CONFIG" ] && args+=(--config "$INPUT_CONFIG")
+
+        case "$INPUT_MODE" in
+          artifact)
+            # One artifact per job, matrix leg and attempt. Two legs that would share a name would also be taken for
+            # one job by flaky-quarantine, so the upload failing on a duplicate is the right outcome: set `variant`.
+            name="flaky-quarantine-${GITHUB_RUN_ATTEMPT}-${GITHUB_JOB}-${RUNNER_OS}-${RUNNER_ARCH}${INPUT_VARIANT:+-$INPUT_VARIANT}"
+            name=$(printf '%s' "$name" | tr -c 'A-Za-z0-9._-' '-')
+            dir="$RUNNER_TEMP/flaky-quarantine-observations"
+            mkdir -p "$dir"
+            # A second use of the action in one job (unit tests, then end-to-end tests) takes a name of its own.
+            base=$name; n=1
+            while [ -e "$dir/$name.json" ]; do n=$((n + 1)); name="$base-$n"; done
+            args+=(--observations "$dir/$name.json")
+            echo "artifact-name=$name" >> "$GITHUB_OUTPUT"
+            echo "observations=$dir/$name.json" >> "$GITHUB_OUTPUT"
+            ;;
+          direct) ;;
+          *) echo "::error::flaky-quarantine: mode must be \"artifact\" or \"direct\", not \"$INPUT_MODE\""; exit 2 ;;
+        esac
+
+        # The outcome of a test step that already ran, as the exit code the tool decides from.
+        case "$INPUT_TEST_OUTCOME" in
+          '') ;;
+          success) args+=(--exit-code 0) ;;
+          failure) args+=(--exit-code 1) ;;
+          *) echo "::error::flaky-quarantine: test-outcome must be \"success\" or \"failure\", not \"$INPUT_TEST_OUTCOME\": did the test step run?"; exit 2 ;;
+        esac
+
+        [ -n "$INPUT_COMMAND" ] && args+=(-- "$INPUT_COMMAND")
+
+        code=0
+        "${cli[@]}" "${args[@]}" || code=$?
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+
+    - if: ${{ !cancelled() && steps.run.outputs.artifact-name != '' }}
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ steps.run.outputs.artifact-name }}
+        path: ${{ steps.run.outputs.observations }}
+        if-no-files-found: ignore
+        retention-days: 1
+
+    - if: ${{ !cancelled() }}
+      shell: bash
+      env:
+        CODE: ${{ steps.run.outputs.exit-code }}
+      run: exit "${CODE:-1}"

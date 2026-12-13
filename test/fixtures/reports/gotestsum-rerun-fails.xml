@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="18" failures="10" errors="0" time="2.155892">
+	<testsuite tests="17" failures="10" skipped="1" time="0.015000" name="example.com/shop/cart" timestamp="2026-12-12T15:47:49-08:00">
+		<properties>
+			<property name="go.version" value="go1.27.5 windows/amd64"></property>
+		</properties>
+		<testcase classname="example.com/shop/cart" name="TestFails" time="0.000000">
+			<failure message="Failed" type="">=== RUN   TestFails&#xA;    cart_test.go:11: expected 2, got 1&#xA;--- FAIL: TestFails (0.00s)&#xA;</failure>
+		</testcase>
+		<testcase classname="example.com/shop/cart" name="TestFailsOnceThenPasses" time="0.000000">
+			<failure message="Failed" type="">=== RUN   TestFailsOnceThenPasses&#xA;    cart_test.go:18: first try fails&#xA;--- FAIL: TestFailsOnceThenPasses (0.00s)&#xA;</failure>
+		</testcase>
+		<testcase classname="example.com/shop/cart" name="TestCart/fails_inside" time="0.000000">
+			<failure message="Failed" type="">=== RUN   TestCart/fails_inside&#xA;    cart_test.go:28: boom&#xA;--- FAIL: TestCart/fails_inside (0.00s)&#xA;</failure>
+		</testcase>
+		<testcase classname="example.com/shop/cart" name="TestCart" time="0.000000">
+			<failure message="Failed" type="">=== RUN   TestCart&#xA;--- FAIL: TestCart (0.00s)&#xA;</failure>
+		</testcase>
+		<testcase classname="example.com/shop/cart" name="TestFails" time="0.000000">
+			<failure message="Failed" type="">=== RUN   TestFails&#xA;    cart_test.go:11: expected 2, got 1&#xA;--- FAIL: TestFails (0.00s)&#xA;</failure>
+		</testcase>
+		<testcase classname="example.com/shop/cart" name="TestCart/fails_inside" time="0.000000">
+			<failure message="Failed" type="">=== RUN   TestCart/fails_inside&#xA;    cart_test.go:28: boom&#xA;--- FAIL: TestCart/fails_inside (0.00s)&#xA;</failure>
+		</testcase>
+		<testcase classname="example.com/shop/cart" name="TestCart" time="0.000000">
+			<failure message="Failed" type="">=== RUN   TestCart&#xA;--- FAIL: TestCart (0.00s)&#xA;</failure>
+		</testcase>
+		<testcase classname="example.com/shop/cart" name="TestFails" time="0.000000">
+			<failure message="Failed" type="">=== RUN   TestFails&#xA;    cart_test.go:11: expected 2, got 1&#xA;--- FAIL: TestFails (0.00s)&#xA;</failure>
+		</testcase>
+		<testcase classname="example.com/shop/cart" name="TestCart/fails_inside" time="0.000000">
+			<failure message="Failed" type="">=== RUN   TestCart/fails_inside&#xA;    cart_test.go:28: boom&#xA;--- FAIL: TestCart/fails_inside (0.00s)&#xA;</failure>
+		</testcase>
+		<testcase classname="example.com/shop/cart" name="TestCart" time="0.000000">
+			<failure message="Failed" type="">=== RUN   TestCart&#xA;--- FAIL: TestCart (0.00s)&#xA;</failure>
+		</testcase>
+		<testcase classname="example.com/shop/cart" name="TestIsSkipped" time="0.000000">
+			<skipped message="=== RUN   TestIsSkipped&#xA;    cart_test.go:13: not today&#xA;--- SKIP: TestIsSkipped (0.00s)&#xA;"></skipped>
+		</testcase>
+		<testcase classname="example.com/shop/cart" name="TestPasses" time="0.000000"></testcase>
+		<testcase classname="example.com/shop/cart" name="TestCart/nested/one" time="0.000000"></testcase>
+		<testcase classname="example.com/shop/cart" name="TestCart/nested/two_words" time="0.000000"></testcase>
+		<testcase classname="example.com/shop/cart" name="TestCart/nested/a/b" time="0.000000"></testcase>
+		<testcase classname="example.com/shop/cart" name="TestCart/nested" time="0.000000"></testcase>
+		<testcase classname="example.com/shop/cart" name="TestFailsOnceThenPasses" time="0.000000"></testcase>
+	</testsuite>
+	<testsuite tests="1" failures="0" time="0.021000" name="example.com/shop/cart/sub" timestamp="2026-12-12T15:47:49-08:00">
+		<properties>
+			<property name="go.version" value="go1.27.5 windows/amd64"></property>
+		</properties>
+		<testcase classname="example.com/shop/cart/sub" name="TestPasses" time="0.000000"></testcase>
+	</testsuite>
+</testsuites>

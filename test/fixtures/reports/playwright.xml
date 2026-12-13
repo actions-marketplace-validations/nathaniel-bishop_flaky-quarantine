@@ -1,0 +1,304 @@
+<testsuites id="" name="" tests="20" failures="2" skipped="4" errors="2" time="2.143363">
+<testsuite name="cart.spec.js" timestamp="2026-12-12T23:43:27.068Z" hostname="chromium" tests="9" failures="1" skipped="2" time="0.026" errors="1">
+<testcase name="[chromium] cart › passes" classname="cart.spec.js" time="0.005">
+</testcase>
+<testcase name="[chromium] cart › fails" classname="cart.spec.js" time="0.002">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\cart-cart-fails-chromium\error-context.md]]
+]]>
+</system-out>
+<rerunFailure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe" time="0.007">
+<stackTrace>
+<![CDATA[Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 2
+Received: 1
+]]>
+</stackTrace>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\cart-cart-fails-chromium-retry1\error-context.md]]
+]]>
+</system-out>
+</rerunFailure>
+<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
+<![CDATA[  [chromium] › cart.spec.js:4:3 › cart › fails ─────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+      2 | test.describe('cart', () => {
+      3 |   test('passes', () => expect(1).toBe(1));
+    > 4 |   test('fails', () => expect(1).toBe(2));
+        |                                 ^
+      5 |   test.skip('is skipped', () => {});
+      6 |   test('fails once then passes', ({}, info) => expect(info.retry).toBe(1));
+      7 |   test.describe('nested', () => {
+
+    Error Context: ..\test-results\cart-cart-fails-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+      2 | test.describe('cart', () => {
+      3 |   test('passes', () => expect(1).toBe(1));
+    > 4 |   test('fails', () => expect(1).toBe(2));
+        |                                 ^
+      5 |   test.skip('is skipped', () => {});
+      6 |   test('fails once then passes', ({}, info) => expect(info.retry).toBe(1));
+      7 |   test.describe('nested', () => {
+
+    Error Context: ..\test-results\cart-cart-fails-chromium-retry1\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="[chromium] cart › is skipped" classname="cart.spec.js">
+<properties>
+<property name="skip" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="[chromium] cart › fails once then passes" classname="cart.spec.js" time="0.004">
+<flakyFailure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe" time="0.005">
+<stackTrace>
+<![CDATA[Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 1
+Received: 0
+]]>
+</stackTrace>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\cart-cart-fails-once-then-passes-chromium\error-context.md]]
+]]>
+</system-out>
+</flakyFailure>
+</testcase>
+<testcase name="[chromium] cart › nested › handles 1" classname="cart.spec.js" time="0.001">
+</testcase>
+<testcase name="[chromium] cart › nested › handles 2" classname="cart.spec.js" time="0">
+</testcase>
+<testcase name="[chromium] cart › throws an error" classname="cart.spec.js" time="0">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\cart-cart-throws-an-error-chromium\error-context.md]]
+]]>
+</system-out>
+<rerunError message="boom" type="TypeError" time="0.001">
+<stackTrace>
+<![CDATA[TypeError: boom
+]]>
+</stackTrace>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\cart-cart-throws-an-error-chromium-retry1\error-context.md]]
+]]>
+</system-out>
+</rerunError>
+<error message="boom" type="TypeError">
+<![CDATA[  [chromium] › cart.spec.js:10:3 › cart › throws an error ──────────────────────────────────────────
+
+    TypeError: boom
+
+       8 |     for (const n of [1, 2]) test(`handles ${n}`, () => expect(n).toBeGreaterThan(0));
+       9 |   });
+    > 10 |   test('throws an error', () => { throw new TypeError('boom'); });
+         |                                         ^
+      11 |   test('fixme', () => { test.fixme(); });
+      12 | });
+      13 | test('top level', () => {});
+
+    Error Context: ..\test-results\cart-cart-throws-an-error-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TypeError: boom
+
+       8 |     for (const n of [1, 2]) test(`handles ${n}`, () => expect(n).toBeGreaterThan(0));
+       9 |   });
+    > 10 |   test('throws an error', () => { throw new TypeError('boom'); });
+         |                                         ^
+      11 |   test('fixme', () => { test.fixme(); });
+      12 | });
+      13 | test('top level', () => {});
+
+    Error Context: ..\test-results\cart-cart-throws-an-error-chromium-retry1\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="[chromium] cart › fixme" classname="cart.spec.js">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="[chromium] top level" classname="cart.spec.js" time="0">
+</testcase>
+</testsuite>
+<testsuite name="sub\cart.spec.js" timestamp="2026-12-12T23:43:27.068Z" hostname="chromium" tests="1" failures="0" skipped="0" time="0.002" errors="0">
+<testcase name="[chromium] cart › passes" classname="sub\cart.spec.js" time="0.002">
+</testcase>
+</testsuite>
+<testsuite name="cart.spec.js" timestamp="2026-12-12T23:43:27.068Z" hostname="firefox" tests="9" failures="1" skipped="2" time="0.026" errors="1">
+<testcase name="[firefox] cart › passes" classname="cart.spec.js" time="0.005">
+</testcase>
+<testcase name="[firefox] cart › fails" classname="cart.spec.js" time="0.004">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\cart-cart-fails-firefox\error-context.md]]
+]]>
+</system-out>
+<rerunFailure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe" time="0.006">
+<stackTrace>
+<![CDATA[Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 2
+Received: 1
+]]>
+</stackTrace>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\cart-cart-fails-firefox-retry1\error-context.md]]
+]]>
+</system-out>
+</rerunFailure>
+<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
+<![CDATA[  [firefox] › cart.spec.js:4:3 › cart › fails ──────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+      2 | test.describe('cart', () => {
+      3 |   test('passes', () => expect(1).toBe(1));
+    > 4 |   test('fails', () => expect(1).toBe(2));
+        |                                 ^
+      5 |   test.skip('is skipped', () => {});
+      6 |   test('fails once then passes', ({}, info) => expect(info.retry).toBe(1));
+      7 |   test.describe('nested', () => {
+
+    Error Context: ..\test-results\cart-cart-fails-firefox\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+      2 | test.describe('cart', () => {
+      3 |   test('passes', () => expect(1).toBe(1));
+    > 4 |   test('fails', () => expect(1).toBe(2));
+        |                                 ^
+      5 |   test.skip('is skipped', () => {});
+      6 |   test('fails once then passes', ({}, info) => expect(info.retry).toBe(1));
+      7 |   test.describe('nested', () => {
+
+    Error Context: ..\test-results\cart-cart-fails-firefox-retry1\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="[firefox] cart › is skipped" classname="cart.spec.js">
+<properties>
+<property name="skip" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="[firefox] cart › fails once then passes" classname="cart.spec.js" time="0.004">
+<flakyFailure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe" time="0.005">
+<stackTrace>
+<![CDATA[Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 1
+Received: 0
+]]>
+</stackTrace>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\cart-cart-fails-once-then-passes-firefox\error-context.md]]
+]]>
+</system-out>
+</flakyFailure>
+</testcase>
+<testcase name="[firefox] cart › nested › handles 1" classname="cart.spec.js" time="0">
+</testcase>
+<testcase name="[firefox] cart › nested › handles 2" classname="cart.spec.js" time="0">
+</testcase>
+<testcase name="[firefox] cart › throws an error" classname="cart.spec.js" time="0">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\cart-cart-throws-an-error-firefox\error-context.md]]
+]]>
+</system-out>
+<rerunError message="boom" type="TypeError" time="0.001">
+<stackTrace>
+<![CDATA[TypeError: boom
+]]>
+</stackTrace>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\cart-cart-throws-an-error-firefox-retry1\error-context.md]]
+]]>
+</system-out>
+</rerunError>
+<error message="boom" type="TypeError">
+<![CDATA[  [firefox] › cart.spec.js:10:3 › cart › throws an error ───────────────────────────────────────────
+
+    TypeError: boom
+
+       8 |     for (const n of [1, 2]) test(`handles ${n}`, () => expect(n).toBeGreaterThan(0));
+       9 |   });
+    > 10 |   test('throws an error', () => { throw new TypeError('boom'); });
+         |                                         ^
+      11 |   test('fixme', () => { test.fixme(); });
+      12 | });
+      13 | test('top level', () => {});
+
+    Error Context: ..\test-results\cart-cart-throws-an-error-firefox\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TypeError: boom
+
+       8 |     for (const n of [1, 2]) test(`handles ${n}`, () => expect(n).toBeGreaterThan(0));
+       9 |   });
+    > 10 |   test('throws an error', () => { throw new TypeError('boom'); });
+         |                                         ^
+      11 |   test('fixme', () => { test.fixme(); });
+      12 | });
+      13 | test('top level', () => {});
+
+    Error Context: ..\test-results\cart-cart-throws-an-error-firefox-retry1\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="[firefox] cart › fixme" classname="cart.spec.js">
+<properties>
+<property name="fixme" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="[firefox] top level" classname="cart.spec.js" time="0">
+</testcase>
+</testsuite>
+<testsuite name="sub\cart.spec.js" timestamp="2026-12-12T23:43:27.068Z" hostname="firefox" tests="1" failures="0" skipped="0" time="0.002" errors="0">
+<testcase name="[firefox] cart › passes" classname="sub\cart.spec.js" time="0.002">
+</testcase>
+</testsuite>
+</testsuites>

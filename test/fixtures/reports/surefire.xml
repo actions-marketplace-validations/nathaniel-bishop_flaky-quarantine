@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="shop.CartTest" time="0.003" tests="2" errors="1" skipped="0" failures="1">
+  <properties>
+  </properties>
+  <testcase name="failsOnceThenPasses" classname="shop.CartTest" time="0.001">
+    <flakyFailure message="first try fails" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: first try fails
+]]></stackTrace>
+    </flakyFailure>
+  </testcase>
+  <testcase name="passes" classname="shop.CartTest" time="0.001"/>
+  <testcase name="fails" classname="shop.CartTest" time="0.002">
+    <failure message="expected: &lt;2&gt; but was: &lt;1&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <2> but was: <1>
+]]></failure>
+    <rerunFailure message="expected: &lt;2&gt; but was: &lt;1&gt;" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: expected: <2> but was: <1>
+]]></stackTrace>
+    </rerunFailure>
+    <rerunFailure message="expected: &lt;2&gt; but was: &lt;1&gt;" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: expected: <2> but was: <1>
+]]></stackTrace>
+    </rerunFailure>
+  </testcase>
+  <testcase name="named" classname="shop.CartTest" time="0.0"/>
+  <testcase name="handles(int)[1]" classname="shop.CartTest" time="0.011"/>
+  <testcase name="handles(int)[2]" classname="shop.CartTest" time="0.001"/>
+  <testcase name="throwsAnError" classname="shop.CartTest" time="0.001">
+    <error message="boom" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: boom
+]]></error>
+    <rerunError message="boom" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: boom
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="boom" type="java.lang.IllegalStateException">
+      <stackTrace><![CDATA[java.lang.IllegalStateException: boom
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase name="isSkipped" classname="shop.CartTest" time="0.0">
+    <skipped message="not today"/>
+  </testcase>
+  <testcase name="handlesToo(int)[1]" classname="shop.CartTest" time="0.002"/>
+  <testcase name="removes" classname="shop.CartTest$Nested1" time="0.0"/>
+</testsuite>

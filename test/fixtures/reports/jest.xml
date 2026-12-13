@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="9" failures="2" errors="0" time="1.212">
+  <testsuite name="jest\sub\cart.test.js" errors="0" failures="0" skipped="0" timestamp="2026-12-12T23:41:14" time="0.262" tests="1">
+    <testcase classname="jest\sub\cart.test.js" name="cart &gt; passes" time="0.004">
+    </testcase>
+  </testsuite>
+  <testsuite name="jest\cart.test.js" errors="0" failures="2" skipped="1" timestamp="2026-12-12T23:41:14" time="0.285" tests="8">
+    <testcase classname="jest\cart.test.js" name="cart &gt; passes" time="0.004">
+    </testcase>
+    <testcase classname="jest\cart.test.js" name="cart &gt; fails" time="0">
+      <failure>Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 2
+Received: 1
+</failure>
+    </testcase>
+    <testcase classname="jest\cart.test.js" name="cart &gt; is skipped" time="0">
+      <skipped/>
+    </testcase>
+    <testcase classname="jest\cart.test.js" name="cart &gt; fails once then passes" time="0">
+    </testcase>
+    <testcase classname="jest\cart.test.js" name="cart &gt; nested &gt; handles 1" time="0">
+    </testcase>
+    <testcase classname="jest\cart.test.js" name="cart &gt; nested &gt; handles 2" time="0.001">
+    </testcase>
+    <testcase classname="jest\cart.test.js" name="cart &gt; throws an error" time="0">
+      <failure>TypeError: boom
+</failure>
+    </testcase>
+    <testcase classname="jest\cart.test.js" name="cart &gt; is todo" time="0">
+    </testcase>
+    <testcase classname="jest\cart.test.js" name="top level" time="0">
+    </testcase>
+  </testsuite>
+</testsuites>

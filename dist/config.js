@@ -1,0 +1,57 @@
+// The optional `flaky-quarantine.json` at the repository's root. Every key has a default.
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+export const DEFAULTS = {
+    reports: ['**/junit*.xml'],
+    stateBranch: 'flaky-tests',
+    remote: 'origin',
+    stableBranches: ['main', 'master', 'gh-readonly-queue/*'],
+    days: 14,
+    autoQuarantine: true,
+    maxFailures: 20,
+    always: [],
+    never: [],
+    duplicatesAreRetries: false,
+    issues: false,
+};
+export const CONFIG_FILE = 'flaky-quarantine.json';
+/** The repository's `flaky-quarantine.json`: in `cwd` or the nearest folder above it, no further up than the repository's root. */
+function findConfig(cwd) {
+    for (let dir = resolve(cwd);; dir = dirname(dir)) {
+        if (existsSync(join(dir, CONFIG_FILE)))
+            return join(dir, CONFIG_FILE);
+        if (existsSync(join(dir, '.git')) || dirname(dir) === dir)
+            return undefined;
+    }
+}
+/** The config at `path`, or the repository's `flaky-quarantine.json` where there is one. An unknown key is an error. */
+export function loadConfig(path, cwd) {
+    const file = path === undefined ? findConfig(cwd) : resolve(cwd, path);
+    if (file === undefined)
+        return DEFAULTS;
+    if (!existsSync(file))
+        throw new Error(`no config at ${file}`);
+    const given = JSON.parse(readFileSync(file, 'utf8'));
+    const config = { ...DEFAULTS };
+    for (const [key, value] of Object.entries(given)) {
+        const standard = DEFAULTS[key];
+        if (standard === undefined)
+            throw new Error(`${file}: unknown key "${key}"`);
+        const fits = Array.isArray(standard)
+            ? Array.isArray(value) && value.every((item) => typeof item === 'string')
+            : typeof value === typeof standard;
+        if (!fits)
+            throw new Error(`${file}: "${key}" must be ${Array.isArray(standard) ? 'a list of strings' : `a ${typeof standard}`}`);
+        config[key] = value;
+    }
+    return config;
+}
+/** Whether `value` matches one of `patterns`: literal text, with `*` for any run of characters. */
+export function matches(patterns, value) {
+    return patterns.some((pattern) => {
+        if (!pattern.includes('*'))
+            return pattern === value;
+        const source = pattern.split('*').map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.*');
+        return new RegExp(`^${source}$`, 's').test(value);
+    });
+}

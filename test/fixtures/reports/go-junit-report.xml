@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="12" failures="5" skipped="1">
+	<testsuite name="example.com/shop/cart" tests="11" failures="5" errors="0" id="0" hostname="build-host" skipped="1" time="0.020" timestamp="2026-12-12T15:47:41-08:00">
+		<testcase name="TestPasses" classname="example.com/shop/cart" time="0.000"></testcase>
+		<testcase name="TestFails" classname="example.com/shop/cart" time="0.000">
+			<failure message="Failed"><![CDATA[    cart_test.go:11: expected 2, got 1]]></failure>
+		</testcase>
+		<testcase name="TestIsSkipped" classname="example.com/shop/cart" time="0.000">
+			<skipped message="Skipped"><![CDATA[    cart_test.go:13: not today]]></skipped>
+		</testcase>
+		<testcase name="TestFailsOnceThenPasses" classname="example.com/shop/cart" time="0.000">
+			<failure message="Failed"><![CDATA[    cart_test.go:18: first try fails]]></failure>
+		</testcase>
+		<testcase name="TestCart" classname="example.com/shop/cart" time="0.000">
+			<failure message="Failed"></failure>
+		</testcase>
+		<testcase name="TestCart/nested" classname="example.com/shop/cart" time="0.000"></testcase>
+		<testcase name="TestCart/nested/one" classname="example.com/shop/cart" time="0.000"></testcase>
+		<testcase name="TestCart/nested/two_words" classname="example.com/shop/cart" time="0.000"></testcase>
+		<testcase name="TestCart/nested/a/b" classname="example.com/shop/cart" time="0.000"></testcase>
+		<testcase name="TestCart/fails_inside" classname="example.com/shop/cart" time="0.000">
+			<failure message="Failed"><![CDATA[    cart_test.go:28: boom]]></failure>
+		</testcase>
+		<testcase name="TestPanics" classname="example.com/shop/cart" time="0.000">
+			<failure message="Failed"></failure>
+		</testcase>
+		<system-out><![CDATA[panic: boom [recovered, repanicked]
+
+goroutine 40 [running]:
+testing.tRunner.func1.2({0x7ff7512f13f0, 0x7ff75119ad50})
+	C:/work/dl/go/go/src/testing/testing.go:2125 +0x239
+testing.tRunner.func1()
+	C:/work/dl/go/go/src/testing/testing.go:2128 +0x329
+panic({0x7ff7512f13f0?, 0x7ff75119ad50?})
+	C:/work/dl/go/go/src/runtime/panic.go:859 +0x125
+example.com/shop/cart.TestPanics(0x35400ee22c00?)
+	C:/work/goproj/cart/cart_test.go:31 +0x25
+testing.tRunner(0x35400ee22c00, 0x7ff751312038)
+	C:/work/dl/go/go/src/testing/testing.go:2195 +0xc3
+created by testing.(*T).Run in goroutine 1
+	C:/work/dl/go/go/src/testing/testing.go:2260 +0x4b4]]></system-out>
+	</testsuite>
+	<testsuite name="example.com/shop/cart/sub" tests="1" failures="0" errors="0" id="1" hostname="build-host" time="0.015" timestamp="2026-12-12T15:47:41-08:00">
+		<testcase name="TestPasses" classname="example.com/shop/cart/sub" time="0.000"></testcase>
+	</testsuite>
+</testsuites>

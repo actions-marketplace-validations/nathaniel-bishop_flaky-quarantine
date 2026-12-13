@@ -1,0 +1,44 @@
+# .github/workflows/tests.yml: pytest, least-privilege setup.
+# The test job only reads; one small job afterwards writes the state.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v7 # flaky-quarantine is a Node CLI (Node 22 or later)
+        with:
+          node-version: 24
+      - run: pip install -r requirements.txt
+      - uses: nathaniel-bishop/flaky-quarantine@v0
+        with:
+          # --junit-xml is pytest's own flag (https://docs.pytest.org/en/stable/how-to/output.html).
+          command: pytest --junit-xml=reports/junit.xml
+          report: reports/junit.xml
+
+  flaky-quarantine:
+    needs: test
+    if: ${{ !cancelled() }} # also, and above all, when the tests failed
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the flaky-tests branch
+      # issues: write # with "issues": true in flaky-quarantine.json
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false # no cache in a job that can write
+      - uses: nathaniel-bishop/flaky-quarantine/record@v0

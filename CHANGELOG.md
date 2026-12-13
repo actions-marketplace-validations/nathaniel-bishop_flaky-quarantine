@@ -5,6 +5,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-13
+
 ### Added
 
 - `flaky-quarantine run`: runs a test command, reads its JUnit XML and flaky-quarantine JSON reports, and fails only on failures

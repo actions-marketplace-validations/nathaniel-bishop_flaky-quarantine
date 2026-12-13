@@ -4,10 +4,6 @@ Finds the flaky tests in your CI runs and quarantines them, so they stop failing
 It is one command around your test command, with no server, no account and no dependencies; what it knows lives in
 one JSON file on a branch of your repository.
 
-> The GitHub Actions below run from this repository as it is. The npm package is not published yet: until it is, where
-> this page says `npx flaky-quarantine` or `npm install --save-dev flaky-quarantine`, install it from GitHub with
-> `npm install --save-dev github:nathaniel-bishop/flaky-quarantine`.
-
 ## Quick start
 
 1. Make your test runner write a report flaky-quarantine can read ([Reports](#reports)).

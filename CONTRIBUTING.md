@@ -58,22 +58,14 @@ A fixture is a real report, never a hand-written one: it shows what a runner act
 
 ## Releasing
 
-For the maintainer. The tag must name the version in `package.json`: the GitHub Action at a tag runs the npm package
-of the same version.
+For the maintainer. The tag must name the version in `package.json`.
 
 1. Update `CHANGELOG.md` and the version in `package.json`.
 2. Tag `vX.Y.Z` and push the tag. `.github/workflows/release.yml` publishes to npm with provenance.
 3. When that workflow has finished, move the major tag the workflows use:
-   `git tag -f v0 vX.Y.Z && git push -f origin v0`. Moved sooner, the action would ask npm for a version that is not
-   there yet.
+   `git tag -f v0 vX.Y.Z && git push -f origin v0`.
 
-### The first release
-
-npm accepts a trusted publisher only for a package that already exists, so the first version goes up by hand:
-
-1. `npm login`, with two-factor authentication on the account.
-2. `npm publish --dry-run`, and read the file list. Then `npm publish`. It builds first.
-3. Push the tag `vX.Y.Z`. The release workflow finds the version on npm and publishes nothing.
+0.1.0 was published by hand, because npm accepts a trusted publisher only for a package that already exists.
 
 ### Before the second release
 

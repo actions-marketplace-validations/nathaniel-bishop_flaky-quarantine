@@ -14,7 +14,7 @@ inputs:
   test-outcome:
     description: >
       For tests that ran in an earlier step with "continue-on-error: true" (leave "command" empty): that step's
-      outcome, ${{ steps.<id>.outcome }}. The job then fails as it would have with "command", also when the tests
+      outcome, steps.<id>.outcome in an expression. The job then fails as it would have with "command", also when the tests
       crashed without reporting a failed test.
     required: false
     default: ''

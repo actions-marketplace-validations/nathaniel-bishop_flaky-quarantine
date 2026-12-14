@@ -61,16 +61,32 @@ A fixture is a real report, never a hand-written one: it shows what a runner act
 
 For the maintainer. The tag must name the version in `package.json`.
 
-1. Update `CHANGELOG.md` and the version in `package.json`.
-2. Tag `vX.Y.Z` and push the tag. `.github/workflows/release.yml` publishes to npm with provenance.
-3. When that workflow has finished, move the major tag the workflows use:
-   `git tag -f v0 vX.Y.Z && git push -f origin v0`.
+1. Update `CHANGELOG.md` and the version in `package.json`, and merge that to `main`.
+2. Tag that commit `vX.Y.Z` and push the tag.
+
+`.github/workflows/release.yml` does the rest: it checks that `dist/` is what the source builds, publishes to npm
+with provenance, makes the GitHub release from the version's part of the changelog, and moves the major tag the
+workflows use (`v0`). Should its last job fail, the package is out and the rest can be done by hand:
+`git tag -f v0 vX.Y.Z && git push -f origin v0`.
+
+Dependabot opens one pull request a month for the actions and one for the development dependencies. After an update
+of TypeScript, run `npm run build` on its branch and commit `dist/`.
 
 0.1.0 was published by hand, because npm accepts a trusted publisher only for a package that already exists.
 
-### Before the second release
+### Who can publish
 
-On npmjs.com, in the package's settings, add a trusted publisher: this repository, the workflow file `release.yml`,
-allowed to run `npm publish`. Do it when the release is ready: npm drops a trusted publisher that has not published
-within 2 days. `repository.url` in `package.json` must match the GitHub repository exactly, and the repository must
-be public for provenance.
+The release publishes with npm trusted publishing: no token is stored. Three settings together decide who can
+release, and none of them is in a file:
+
+- npm knows this repository, the workflow file `release.yml` and the environment `npm` as the package's trusted
+  publisher. A workflow run outside that environment cannot publish.
+- The `npm` environment (repository settings, Environments) takes only version tags, `v*.*.*`.
+- A rule on those tags (repository settings, Rules) lets only an admin make one, and nobody move or delete one.
+
+So a release is an admin pushing a version tag, and a workflow changed on a branch cannot publish.
+
+npm may drop a trusted publisher that goes unused. Where a release cannot sign in, add it again, on npmjs.com in the package's settings or with
+`npx npm@latest trust github flaky-quarantine --file release.yml --repository nathaniel-bishop/flaky-quarantine --environment npm --allow-publish`.
+`repository.url` in `package.json` must match the GitHub repository exactly, and the repository must be public for
+provenance.

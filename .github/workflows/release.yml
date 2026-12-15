@@ -22,7 +22,7 @@ jobs:
       contents: read
       id-token: write # npm trusted publishing and provenance
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -52,7 +52,7 @@ jobs:
     permissions:
       contents: write # the GitHub release and the major tag
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: The GitHub release, with this version's part of the changelog
         env:
           GH_TOKEN: ${{ github.token }}

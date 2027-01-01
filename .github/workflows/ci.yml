@@ -23,7 +23,7 @@ jobs:
         node: [22, 24]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
@@ -45,7 +45,7 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           # The action reads the state with the job's token, not with git's credentials.
           persist-credentials: false
@@ -99,7 +99,7 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       # A remote of its own: the record action under test writes nothing to this repository.
       - run: git init --quiet --bare "$RUNNER_TEMP/remote.git" && git remote set-url origin "$RUNNER_TEMP/remote.git"
       - uses: ./record
